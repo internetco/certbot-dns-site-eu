@@ -12,9 +12,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - python: "3.9"
-            certbot: "certbot==2.1.0"
+          # Debian 12 ships Certbot 2.1 with Python 3.11
           - python: "3.11"
+            certbot: "certbot==2.1.0"
+          - python: "3.12"
             certbot: "certbot"
           - python: "3.13"
             certbot: "certbot"

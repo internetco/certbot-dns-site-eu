@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Certbot DNS plugin for Site.eu, Site.nl, Site.de, Site.fr and Site.es: Let's Encrypt certificates with a DNS-01 check, wildcards included."
 readme = "README.md"
 license = { text = "Apache-2.0" }
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "certbot>=2.0",
     "requests>=2.20",
