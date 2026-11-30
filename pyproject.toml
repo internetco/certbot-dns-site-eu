@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "certbot-dns-site-eu"
+dynamic = ["version"]
+description = "Certbot DNS plugin for Site.eu, Site.nl, Site.de, Site.fr and Site.es: Let's Encrypt certificates with a DNS-01 check, wildcards included."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+dependencies = [
+    "certbot>=2.0",
+    "requests>=2.20",
+]
+keywords = ["certbot", "letsencrypt", "acme", "dns-01", "site.eu", "site.nl"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Plugins",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: Name Service (DNS)",
+    "Topic :: Security",
+    "Topic :: System :: Systems Administration",
+]
+
+[project.urls]
+Homepage = "https://github.com/internetco/certbot-dns-site-eu"
+Issues = "https://github.com/internetco/certbot-dns-site-eu/issues"
+
+[project.entry-points."certbot.plugins"]
+dns-site-eu = "certbot_dns_site_eu.dns_site_eu:Authenticator"
+
+[tool.setuptools]
+packages = ["certbot_dns_site_eu"]
+
+[tool.setuptools.dynamic]
+version = { attr = "certbot_dns_site_eu.__version__" }
